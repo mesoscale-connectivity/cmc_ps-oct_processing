@@ -17,7 +17,14 @@ Example:
 ```
 python3 prep.py --csv-file Moe.csv --slicenum 127 --enface_vs_3dtile enface
 ```
-The result is a file named as `slice_{SLICE_NUMBER}_wrapper.m` and contains all the necessary options for the Matlab pre-processing code.
+The result is a file named as `slice_{SLICE_NUMBER}_wrapper.m` and contains all the necessary options for the Matlab pre-processing code. \n
+The following options in this file will need to be manually changed:
+```
+P.dir = '/path/to/input/data/'
+P.Sdir = '/desired/output/path/'
+P.DCf1 = '/path/to/cloned/repo/matlab_processing/{MONKEY_NAME}_W_Ch1_shifted.dat`
+P.DCf2 = '/path/to/cloned/repo/matlab_processing/{MONKEY_NAME}_W_Ch2_shifted.dat`
+```
 
 This wrapper is then used to run the Matlab pre-processing pipeline.
 ```
